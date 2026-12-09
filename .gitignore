@@ -1,0 +1,11 @@
+.DS_Store
+build.log
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.lol
+*.nlo
+*.pdf

@@ -1,0 +1,146 @@
+%----------------------------------------------------------------------------------------
+%   Доорх хэсгийг өөрчлөх шаардлагагүй
+%----------------------------------------------------------------------------------------
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[12pt,A4]{report}
+
+\usepackage{fontspec,xltxtra,xunicode}
+\setmainfont[Ligatures=TeX]{Times New Roman}
+\setsansfont{Arial}
+
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{afterpage}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsbsy}
+\usepackage{dcolumn,array}
+\usepackage{tocloft}
+\usepackage{dics}
+\usepackage{nomencl}
+\usepackage{upgreek}
+\newcommand{\argmin}{\arg\!\min}
+\usepackage{mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\usepackage{listings}
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}%
+\makeatletter
+\usepackage{caption}
+\captionsetup[table]{belowskip=0.5pt}
+\usepackage{subfiles}
+
+\renewcommand{\lstlistingname}{Код}
+\renewcommand{\lstlistlistingname}{\lstlistingname ын жагсаалт}
+
+\usepackage{color}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.99,0.99,0.99}
+
+\lstdefinestyle{mystyle}{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=false,
+    numbers=left,
+    numbersep=10pt,
+    showspaces=false,
+    showstringspaces=true,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=mystyle, label=DescriptiveLabel}
+
+\let\oldabs\abs
+\def\abs{\@ifstar{\oldabs}{\oldabs*}}
+\makenomenclature
+
+% Алгоритмын орчин (Алгоритм 1, 2, ...). Заавал preamble-д байх ёстой.
+\newenvironment{megaalgorithm}[1][htb]{%
+    \renewcommand{\ALG@name}{Алгоритм}%
+    \begin{algorithm}[#1]%
+  }{\end{algorithm}}
+
+\begin{document}
+
+
+%----------------------------------------------------------------------------------------
+%   Өөрийн мэдээллээ оруулах хэсэг  (init_report.py автоматаар бөглөнө)
+%----------------------------------------------------------------------------------------
+
+% Дипломын ажлын сэдэв
+\title{@@TITLE@@}
+% Дипломын ажлын англи нэр
+\titleEng{@@TITLE_EN@@}
+% Өөрийн овог нэрийг бүтнээр нь бичнэ
+\author{@@AUTHOR@@}
+% Өөрийн овгийн эхний үсэг нэрээ бичнэ
+\authorShort{@@AUTHOR_SHORT@@}
+% Удирдагчийн зэрэг цол овгийн эхний үсэг нэр
+\supervisor{@@SUPERVISOR@@}
+% Хамтарсан удирдагчийн зэрэг цол овгийн эхний үсэг нэр
+\cosupervisor{@@COSUPERVISOR@@}
+
+% СиСи дугаар
+\sisiId{@@SISI_ID@@}
+% Их сургуулийн нэр
+\university{@@UNIVERSITY@@}
+% Бүрэлдэхүүн сургуулийн нэр
+\faculty{@@FACULTY@@}
+% Тэнхимийн нэр
+\department{@@DEPARTMENT@@}
+% Зэргийн нэр
+\degreeName{@@DEGREE@@}
+% Суралцаж буй хөтөлбөрийн нэр
+\programeName{@@PROGRAM@@}
+% Хэвлэгдсэн газар
+\cityName{@@CITY@@}
+% Хэвлэгдсэн огноо
+\gradyear{@@DATE@@}
+
+
+%----------------------------------------------------------------------------------------
+%   Доорх хэсгийг өөрчлөх шаардлагагүй
+%----------------------------------------------------------------------------------------
+\include{main-pre}
+
+% Удиртгал: abstract.tex файлд бичнэ
+\include{abstract}
+
+%----------------------------------------------------------------------------------------
+%   Дипломын үндсэн хэсэг эндээс эхэлнэ: бүлэг бүр chapters/ хавтсанд тусдаа файл
+%   Шинэ бүлэг нэмэхдээ chapters/chNN.tex файл үүсгээд доор \include хийнэ.
+%----------------------------------------------------------------------------------------
+\include{chapters/ch01}
+\include{chapters/ch02}
+\include{chapters/ch03}
+
+%----------------------------------------------------------------------------------------
+%   Дүгнэлт: conclusion.tex файлд бичнэ
+%----------------------------------------------------------------------------------------
+\include{conclusion}
+
+%----------------------------------------------------------------------------------------
+%   Ном зүй: bibliography.tex файлд \bibitem нэмнэ
+%----------------------------------------------------------------------------------------
+\include{bibliography}
+
+%----------------------------------------------------------------------------------------
+%   Хавсралт: appendix.tex файлд бичнэ (шаардлагагүй бол доорх мөрийг устгана)
+%----------------------------------------------------------------------------------------
+\include{appendix}
+
+\end{document}
